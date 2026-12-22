@@ -1,0 +1,15 @@
+services:
+  app:
+    build: ./app
+    image: sentinelship:local
+    container_name: sentinelship
+    ports:
+      - "5000:5000"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
