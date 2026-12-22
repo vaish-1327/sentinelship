@@ -58,7 +58,7 @@ def login():
             log_event("login_success", username, True)
         else:
             message = "Invalid username or password"
-            status = 401
+            status = 200
             log_event("login_failed", username, False)
     return render_template("login.html", message=message), status
 
